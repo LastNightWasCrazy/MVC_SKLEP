@@ -1,0 +1,37 @@
+@model MVC_SKLEP.Models.LoginViewModel
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Logowanie";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+}
+
+<div class="login-panel">
+    <h1>Zaloguj się</h1>
+
+    <form asp-controller="Login" asp-action="Login" method="post">
+        <section asp-validation-summary="ModelOnly" class="validation-summary" aria-live="polite"></section>
+
+        <label asp-for="Login">Login</label>
+        <input asp-for="Login" autocomplete="username" />
+        <span asp-validation-for="Login"></span>
+
+        <label asp-for="Password">Hasło</label>
+        <input asp-for="Password" autocomplete="current-password" />
+        <span asp-validation-for="Password"></span>
+
+        <button type="submit">Zaloguj się</button>
+    </form>
+
+    <p class="account-link">
+        Nie masz konta?
+        <a asp-controller="Register" asp-action="Register">Zarejestruj się</a>
+    </p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

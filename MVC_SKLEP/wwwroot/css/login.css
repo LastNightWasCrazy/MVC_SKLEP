@@ -1,0 +1,83 @@
+.login-panel {
+    width: calc(100% - 2rem);
+    max-width: 460px;
+    margin: 3rem auto;
+    padding: clamp(1rem, 4vw, 2rem);
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+}
+
+.login-panel h1 {
+    margin: 0 0 1.5rem;
+    font-size: 1.75rem;
+    text-align: center;
+}
+
+.login-panel form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-panel label {
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+}
+
+.login-panel input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #adb5bd;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.login-panel input:focus {
+    outline: 2px solid #4263eb;
+    outline-offset: 2px;
+}
+
+.login-panel form > span {
+    margin-bottom: 1rem;
+    color: #b02a37;
+    font-size: 0.875rem;
+}
+
+.login-panel .input-validation-error {
+    border-color: #b02a37;
+}
+
+.login-panel .validation-summary {
+    color: #b02a37;
+}
+
+.login-panel .validation-summary-valid {
+    display: none;
+}
+
+.login-panel button {
+    margin-top: 0.5rem;
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: #1b6ec2;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.login-panel button:hover {
+    background: #155799;
+}
+
+.login-panel button:focus-visible {
+    outline: 2px solid #4263eb;
+    outline-offset: 3px;
+}
+
+.login-panel .account-link {
+    margin: 1.25rem 0 0;
+    text-align: center;
+}
