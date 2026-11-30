@@ -1,0 +1,58 @@
+﻿@model MVC_SKLEP.Models.ProductViewModel
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/productform.css" asp-append-version="true" />
+}
+@{
+    
+    <html>
+    <body>
+    <div class="AddProductForm">
+        <form asp-controller="Product" asp-action="AddProduct" method="post">
+            <div asp-validation-summary="ModelOnly"></div>
+
+            <label asp-for="ProductName">Nazwa produktu</label>
+            <input asp-for="ProductName" />
+            <span asp-validation-for="ProductName"></span>
+
+            <label asp-for="Price">Cena (zł)</label>
+            <input asp-for="Price" type="number" step="0.01" min="0" />
+            <span asp-validation-for="Price"></span>
+
+            <label asp-for="Quantity">Ilość</label>
+            <input asp-for="Quantity" type="number" min="0" />
+            <span asp-validation-for="Quantity"></span>
+
+            <label asp-for="Description">Opis</label>
+            <textarea asp-for="Description" rows="3"></textarea>
+            <span asp-validation-for="Description"></span>
+
+            <label asp-for="TaxRate">Stawka VAT</label>
+            <select asp-for="TaxRate">
+                <option value="0,23">23%</option>
+                <option value="0,08">8%</option>
+                <option value="0,05">5%</option>
+                <option value="0">0%</option>
+            </select>
+            <span asp-validation-for="TaxRate"></span>
+
+            <button type="submit">Dodaj produkt</button>
+        </form>
+        </div>
+        <div>
+        @if (ViewBag.Message != null)
+        {
+            <section>
+                <h3>@ViewBag.Message</h3>
+                <p>Nazwa: @ViewBag.ProductName</p>
+                <p>Cena: @ViewBag.Price zł</p>
+                <p>Ilość: @ViewBag.Quantity</p>
+                <p>Opis: @ViewBag.Description</p>
+                <p>Kategoria: @ViewBag.Category</p>
+                <p>VAT: @(ViewBag.TaxRate * 100)%</p>
+            </section>
+        }
+        </div>
+    </body>
+</html>
+}
