@@ -1,0 +1,58 @@
+@model MVC_SKLEP.Models.RegisterViewModel
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Rejestracja";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/register.css" asp-append-version="true" />
+}
+
+<div class="register-panel">
+    <h1>Utwórz konto</h1>
+
+    <form asp-controller="Register" asp-action="Register" method="post">
+        <section asp-validation-summary="ModelOnly" class="validation-summary" aria-live="polite"></section>
+
+        <label asp-for="Login">Login</label>
+        <input asp-for="Login" autocomplete="username" required />
+        <span asp-validation-for="Login"></span>
+
+        <label asp-for="Email">Adres e-mail</label>
+        <input asp-for="Email" autocomplete="email" required />
+        <span asp-validation-for="Email"></span>
+
+        <label asp-for="Password1">Hasło</label>
+        <input asp-for="Password1" autocomplete="new-password" required />
+        <span asp-validation-for="Password1"></span>
+
+        <label asp-for="Password2">Powtórz hasło</label>
+        <input asp-for="Password2" autocomplete="new-password" required />
+        <span asp-validation-for="Password2"></span>
+
+        <button type="submit">Utwórz konto</button>
+    </form>
+
+    @if (ViewBag.Message != null)
+    {
+        <section class="message-success" role="status">
+            <p>@ViewBag.Message</p>
+            <p>Login: @ViewBag.Login</p>
+        </section>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <p class="message-error" role="alert">@ViewBag.Error</p>
+    }
+
+    <p class="account-link">
+        Masz już konto?
+        <a asp-controller="Login" asp-action="Login">Zaloguj się</a>
+    </p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -324,6 +324,7 @@ node_modules/
 # Visual Studio 6 workspace and project file (working project files containing files to include in project)
 *.dsw
 *.dsp
+AGENTS.md
 
 # Visual Studio LightSwitch build output
 **/*.HTMLClient/GeneratedArtifacts
