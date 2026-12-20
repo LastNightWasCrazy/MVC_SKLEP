@@ -27,6 +27,10 @@
             <textarea asp-for="Description" rows="3"></textarea>
             <span asp-validation-for="Description"></span>
 
+             <label asp-for="Category">Kategoria</label>
+             <input asp-for="Category" />
+             <span asp-validation-for="Category"></span>
+
             <label asp-for="TaxRate">Stawka VAT</label>
             <select asp-for="TaxRate">
                 <option value="0,23">23%</option>

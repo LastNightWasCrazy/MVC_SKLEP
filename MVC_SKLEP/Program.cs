@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using MVC_SKLEP.Models;
+
 namespace MVC_SKLEP
 {
     public class Program
@@ -8,6 +11,9 @@ namespace MVC_SKLEP
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<MyDbContext>(o =>
+                    o.UseSqlite("Data Source=sklep.db"));
 
             var app = builder.Build();
 

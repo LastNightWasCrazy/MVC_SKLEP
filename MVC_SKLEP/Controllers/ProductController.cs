@@ -5,6 +5,13 @@ namespace MVC_SKLEP.Controllers
 {
     public class ProductController : Controller
     {
+        private readonly MyDbContext db;
+
+        public ProductController(MyDbContext db)
+        {
+            this.db = db;
+        }
+
         [HttpGet]
         public IActionResult AddProduct()
         {
@@ -14,14 +21,30 @@ namespace MVC_SKLEP.Controllers
         [HttpPost]
         public IActionResult AddProduct(ProductViewModel model)
         {
+            if(ModelState.IsValid)
+            {
+                db.Products.Add(model);
+                db.SaveChanges();
+            }
+          
             ViewBag.ProductName = model.ProductName;
-            ViewBag.Price = model.Price;
-            ViewBag.Quantity = model.Quantity;
-            ViewBag.Description = model.Description;
-            ViewBag.Category = model.Category;
-            ViewBag.TaxRate = model.TaxRate;
-            ViewBag.Message = "Dodano produkt";
+            ViewBag.Message = "Dodano produkt: " + model.ProductName;
             return View(model);
+        }
+
+        [HttpGet]
+        public IActionResult GetProduct(int? id)
+        {
+            if(id == null)
+            {
+                return NotFound();
+            }
+            var product = db.Products.Find(id);
+            if (product == null)
+            {
+                return NotFound();
+            }
+            return View(product);
         }
 
         public IActionResult Index()
