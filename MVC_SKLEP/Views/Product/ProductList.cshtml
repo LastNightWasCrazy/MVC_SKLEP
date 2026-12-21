@@ -1,0 +1,35 @@
+﻿
+@section Styles {
+    <link rel="stylesheet" href="~/css/productlist.css" asp-append-version="true" />
+}
+
+@model List<MVC_SKLEP.Models.ProductViewModel>
+<div class="products-grid">
+    @foreach (var el in Model)
+    {
+        <div class="product-card">
+
+            <p class="product-category">@el.Category</p>
+
+            <h2>@el.ProductName</h2>
+
+            <p class="product-price">@el.Price.ToString("F2") zł</p>
+
+            <p class="product-description">@el.Description</p>
+
+            @if (el.Quantity > 0)
+            {
+                <p class="product-available">
+                    Dostępne sztuki: @el.Quantity
+                </p>
+            }
+            else
+            {
+                <p class="product-unavailable">
+                    Produkt niedostępny
+                </p>
+            }
+
+        </div>
+    }
+</div>

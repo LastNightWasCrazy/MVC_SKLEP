@@ -12,16 +12,27 @@
 </head>
 <body>
     <div class="Navbar">
-        
-        <ul class = " Navbar_ul">
-            <li class = "Navbar_li"><a asp-controller="Home" asp-action="Index">Home</a></li>
-            <li class = "Navbar_li"><a asp-controller="Login" asp-action="Login">Zaloguj się</a></li>
-            <li class="Navbar_li"><a asp-controller="Register" asp-action="Register">zarejestruj się</a></li>
-            <li class="Navbar_li"><a asp-controller="Product" asp-action="AddProduct">Dodaj produkt</a></li>
+        <ul class="Navbar_ul">
+            <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li><a asp-controller="Product" asp-action="AddProduct">Dodaj produkt</a></li>
+            <li><a asp-controller="Product" asp-action="GetAllProducts">Oferty</a></li>
         </ul>
-        
+        <ul class="LoginUser">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <li class="user-name">@User.Identity.Name</li>
+                <li>
+                    <form asp-controller="Login" asp-action="LogOut" method="post">
+                        <button type="submit">Wyloguj</button>
+                    </form>
+                </li>
+            }
+            else
+            {
+                <li><a class="login-button" asp-controller="Login" asp-action="Login">Zaloguj</a></li>
+            }
+        </ul>
     </div>
-    <hr />
 
     <main>
         @RenderBody()
