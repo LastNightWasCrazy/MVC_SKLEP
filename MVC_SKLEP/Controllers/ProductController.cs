@@ -47,6 +47,15 @@ namespace MVC_SKLEP.Controllers
             return View(product);
         }
 
+        [HttpGet]
+        public IActionResult GetAllProducts() 
+        {
+
+            var produkty = db.Products.ToList();
+            return View("ProductList", produkty);
+
+        }
+
         public IActionResult Index()
         {
             return View();

@@ -1,5 +1,7 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using MVC_SKLEP.Models;
+using Microsoft.AspNetCore.Authentication.Cookies;
+
 
 namespace MVC_SKLEP
 {
@@ -15,7 +17,17 @@ namespace MVC_SKLEP
             builder.Services.AddDbContext<MyDbContext>(o =>
                     o.UseSqlite("Data Source=sklep.db"));
 
+            builder.Services.AddAuthentication("cookie")
+                .AddCookie("cookie", options =>
+                {
+                    options.Cookie.Name = "MyAuthCookie";
+                    options.LoginPath = "/Login/Login";
+                    options.AccessDeniedPath = "/Account/AccessDenied";
+                });
             var app = builder.Build();
+
+
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -27,8 +39,10 @@ namespace MVC_SKLEP
 
             app.UseHttpsRedirection();
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
+
+
 
             app.MapStaticAssets();
             app.MapControllerRoute(

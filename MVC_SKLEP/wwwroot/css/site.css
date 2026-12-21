@@ -31,16 +31,91 @@ body {
 }
 
 .Navbar {
-
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 6%;
+    background-color: white;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
 }
 
-.Navbar_ul {
+.Navbar_ul,
+.LoginUser {
     display: flex;
+    align-items: center;
     gap: 20px;
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.Navbar_li {
+.Navbar a {
+    display: inline-block;
+    text-decoration: none;
+    color: #374151;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+    .Navbar a:hover {
+        background-color: #eff6ff;
+        color: #1b6ec2;
+    }
+
+.Navbar .login-button {
+    background-color: #1b6ec2;
+    color: white;
+    padding: 10px 24px;
+    font-weight: 600;
+}
+
+.Navbar .login-button:hover {
+    background-color: #155799;
+    color: white;
+}
+
+.LoginUser .user-name {
+    overflow-wrap: anywhere;
+    font-size: 16px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.LoginUser form {
+    margin: 0;
+}
+
+.LoginUser button {
+    background-color: transparent;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+    .LoginUser button:hover {
+        background-color: #dc3545;
+        color: white;
+    }
+
+@media (max-width: 700px) {
+    .Navbar {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .Navbar_ul,
+    .LoginUser {
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
