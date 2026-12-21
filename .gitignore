@@ -425,3 +425,9 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# SQLite - lokalna baza danych
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
