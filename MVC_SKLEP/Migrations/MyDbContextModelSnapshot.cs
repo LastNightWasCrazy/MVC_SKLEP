@@ -28,6 +28,9 @@ namespace MVC_SKLEP.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ImagePath")
+                        .HasColumnType("TEXT");
+
                     b.Property<decimal>("Price")
                         .HasColumnType("TEXT");
 
@@ -39,6 +42,9 @@ namespace MVC_SKLEP.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<decimal>("TaxRate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ThumbnailPath")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -69,6 +75,12 @@ namespace MVC_SKLEP.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("Login")
+                        .IsUnique();
 
                     b.ToTable("Users");
                 });

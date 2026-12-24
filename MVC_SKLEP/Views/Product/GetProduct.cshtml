@@ -1,0 +1,50 @@
+﻿@*
+
+
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model MVC_SKLEP.Models.ProductViewModel 
+@section Styles {
+    <link rel="stylesheet" href="~/css/getProduct.css" asp-append-version="true" />
+}
+@{
+    var el = Model;
+}
+<a asp-controller="Product"
+   asp-action="GetAllProducts"
+   class="back-link">
+    ← Powrót do produktów
+</a>
+
+<div class="product-details">
+
+    <div class="product-image">
+        Zdjęcie produktu
+    </div>
+
+    <div class="product-info">
+
+        <p class="product-category">@el.Category</p>
+
+        <h2>@el.ProductName</h2>
+
+        <p class="product-price">@el.Price.ToString("F2") zł</p>
+
+        @if (el.Quantity > 0)
+        {
+            <p class="product-available">
+                Dostępne sztuki: @el.Quantity
+            </p>
+        }
+        else
+        {
+            <p class="product-unavailable">
+                Produkt niedostępny
+            </p>
+        }
+
+        <p class="product-description">@el.Description</p>
+
+    </div>
+
+</div>

@@ -14,4 +14,9 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\products\thumbnails\" />
+    <Folder Include="wwwroot\products\original\" />
+  </ItemGroup>
+
 </Project>

@@ -8,7 +8,7 @@
     <html>
     <body>
     <div class="AddProductForm">
-        <form asp-controller="Product" asp-action="AddProduct" method="post">
+            <form asp-controller="Product" asp-action="AddProduct" method="post" enctype="multipart/form-data">
             <div asp-validation-summary="ModelOnly"></div>
 
             <label asp-for="ProductName">Nazwa produktu</label>
@@ -39,6 +39,10 @@
                 <option value="0">0%</option>
             </select>
             <span asp-validation-for="TaxRate"></span>
+
+            
+            <label for="image">Zdjęcie produktu</label>
+            <input type="file" id="image" name="image" accept="image/jpeg,image/png" />
 
             <button type="submit">Dodaj produkt</button>
         </form>

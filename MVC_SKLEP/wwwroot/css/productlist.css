@@ -9,6 +9,7 @@
 
 .product-card {
     display: flex;
+    text-decoration:none;
     flex-direction: column;
     background-color: white;
     border: 1px solid #e5e7eb;

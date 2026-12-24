@@ -7,7 +7,7 @@
 <div class="products-grid">
     @foreach (var el in Model)
     {
-        <div class="product-card">
+        <a asp-action="GetProduct" asp-controller="Product" asp-route-id="@el.Id" class="product-card">
 
             <p class="product-category">@el.Category</p>
 
@@ -30,6 +30,6 @@
                 </p>
             }
 
-        </div>
+        </a>
     }
 </div>

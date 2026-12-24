@@ -17,5 +17,7 @@ namespace MVC_SKLEP.Models
         public string? Category { get; set; }
         [Required(ErrorMessage = "Wprowadź stawkę podatku")]
         public decimal TaxRate { get; set; }
+        public string? ImagePath { get; set; }
+        public string? ThumbnailPath { get; set; }
     }
 }

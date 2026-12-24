@@ -19,7 +19,7 @@ namespace MVC_SKLEP.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddProduct(ProductViewModel model)
+        public IActionResult AddProduct(ProductViewModel model, IFormFile? image)
         {
             if(ModelState.IsValid)
             {
@@ -33,7 +33,7 @@ namespace MVC_SKLEP.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetProduct(int? id)
+        public IActionResult GetProduct(long? id)
         {
             if(id == null)
             {
@@ -44,7 +44,7 @@ namespace MVC_SKLEP.Controllers
             {
                 return NotFound();
             }
-            return View(product);
+            return View("GetProduct", product);
         }
 
         [HttpGet]
