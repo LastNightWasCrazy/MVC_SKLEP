@@ -1,4 +1,4 @@
-﻿.product-details {
+.product-details {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 48px;
@@ -139,4 +139,32 @@
     .back-link {
         margin-left: 12px;
     }
+}
+
+.product-gallery {
+    min-width: 0;
+}
+
+.gallery-strip {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 12px 2px;
+}
+
+.gallery-strip button {
+    background: white;
+    padding: 4px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.gallery-strip button[aria-pressed="true"] {
+    border-color: #1b6ec2;
+}
+
+.gallery-strip img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
 }

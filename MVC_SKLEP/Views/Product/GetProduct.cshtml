@@ -1,8 +1,3 @@
-﻿@*
-
-
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
 @model MVC_SKLEP.Models.ProductViewModel 
 @section Styles {
     <link rel="stylesheet" href="~/css/getProduct.css" asp-append-version="true" />
@@ -18,8 +13,29 @@
 
 <div class="product-details">
 
-    <div class="product-image">
-        Zdjęcie produktu
+    <div class="product-gallery">
+        <div class="product-image">
+            @if (el.Images.FirstOrDefault() is { } main)
+            {
+                <img id="currentPhoto" src="@main.ImagePath" alt="@el.ProductName" />
+            }
+            else
+            {
+                <span>Brak zdjęcia produktu</span>
+            }
+        </div>
+        @if (el.Images.Count > 1)
+        {
+            <div class="gallery-strip">
+                @for (int i = 0; i < el.Images.Count; i++)
+                {
+                    <button type="button" data-photo="@el.Images[i].ImagePath"
+                            aria-pressed="@(i == 0 ? "true" : "false")" aria-label="Zdjęcie @(i + 1)">
+                        <img src="@el.Images[i].ThumbnailPath" alt="" />
+                    </button>
+                }
+            </div>
+        }
     </div>
 
     <div class="product-info">
@@ -48,3 +64,4 @@
     </div>
 
 </div>
+<script src="~/js/product-gallery.js" asp-append-version="true" defer></script>

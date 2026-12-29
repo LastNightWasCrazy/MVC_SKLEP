@@ -1,15 +1,11 @@
-﻿@model MVC_SKLEP.Models.ProductViewModel
+@model MVC_SKLEP.Models.ProductViewModel
 
 @section Styles {
     <link rel="stylesheet" href="~/css/productform.css" asp-append-version="true" />
 }
-@{
-    
-    <html>
-    <body>
     <div class="AddProductForm">
             <form asp-controller="Product" asp-action="AddProduct" method="post" enctype="multipart/form-data">
-            <div asp-validation-summary="ModelOnly"></div>
+            <div asp-validation-summary="All"></div>
 
             <label asp-for="ProductName">Nazwa produktu</label>
             <input asp-for="ProductName" />
@@ -40,27 +36,13 @@
             </select>
             <span asp-validation-for="TaxRate"></span>
 
-            
-            <label for="image">Zdjęcie produktu</label>
-            <input type="file" id="image" name="image" accept="image/jpeg,image/png" />
+            <label for="images">Zdjęcia produktu</label>
+            <small>Wybierz razem co najmniej dwa zdjęcia JPG lub PNG do 5 MB każde. Zaznacz zdjęcie główne.</small>
+            <input type="file" id="images" name="images" accept="image/jpeg,image/png" multiple required />
+            <div id="imagePreview"></div>
 
             <button type="submit">Dodaj produkt</button>
         </form>
-        </div>
-        <div>
-        @if (ViewBag.Message != null)
-        {
-            <section>
-                <h3>@ViewBag.Message</h3>
-                <p>Nazwa: @ViewBag.ProductName</p>
-                <p>Cena: @ViewBag.Price zł</p>
-                <p>Ilość: @ViewBag.Quantity</p>
-                <p>Opis: @ViewBag.Description</p>
-                <p>Kategoria: @ViewBag.Category</p>
-                <p>VAT: @(ViewBag.TaxRate * 100)%</p>
-            </section>
-        }
-        </div>
-    </body>
-</html>
-}
+    </div>
+
+<script src="~/js/product-gallery.js" asp-append-version="true" defer></script>

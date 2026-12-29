@@ -1,4 +1,4 @@
-﻿
+
 @section Styles {
     <link rel="stylesheet" href="~/css/productlist.css" asp-append-version="true" />
 }
@@ -8,6 +8,13 @@
     @foreach (var el in Model)
     {
         <a asp-action="GetProduct" asp-controller="Product" asp-route-id="@el.Id" class="product-card">
+
+            @if (el.Images.FirstOrDefault() is { } main)
+            {
+                <img src="@main.ThumbnailPath"
+                     alt="@el.ProductName"
+                     class="product-thumbnail" />
+            }
 
             <p class="product-category">@el.Category</p>
 
